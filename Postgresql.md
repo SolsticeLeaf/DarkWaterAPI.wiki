@@ -49,7 +49,7 @@ It remains only to call this class and do something with it.
 ```java
 public final class TestPlugin extends DarkWaterJavaPlugin {
 
-   private TestSQK sql;
+   private TestSQL sql;
 
     @Override
     public void onStart() throws Exception {
