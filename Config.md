@@ -1,0 +1,29 @@
+When the plugin is launched, the "config.yml" file is automatically copied from the jar to the plugin folder. If "config.yml" is missing, then an empty file is created in the plugin folder.
+To work with config = you need to call getConfiguration() in the main class.
+
+
+```java
+public final class TestPlugin extends DarkWaterJavaPlugin {
+
+    @Override
+    public void onStart() throws Exception {
+        YamlFile config = getConfiguration(); // Get config
+        String text = config.getString(Config.MESSAGE_HELLO); // We take the string "message.hello" from the config.
+    }
+
+    @Override
+    public void onStop() throws Exception {
+        // Code on shutdown
+    }
+
+}
+
+```
+
+When specifying a key (In the case of the example - Config inherited from ConfigKeys) - the key is converted to lower case, and all underscores are replaced with dots.
+
+In version **1.5.0** config version check was added. To do this, add the line "config.version: (int) version" to the config. For example "config.version: 2".
+
+If, when starting a newer version of the plugin, where the config version is higher than the one that was created earlier by the user, a message about this will be displayed in the console and a new version of the config will be created, and the old file will be renamed to "config.old.yml".
+
+This check also applies to all Yaml files if they are handled through the "kiinse.plugins.api.darkwaterapi.files.filemanager.YamlFile" class.
