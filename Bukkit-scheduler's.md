@@ -3,7 +3,7 @@ Each scheduler must have its own class inherited from Scheduler.
 
 ```java
 @SchedulerData(
-        name = "TestSchedule ", // The default value here is a set of random characters
+        name = "TestSchedule", // The default value here is a set of random characters
         delay = 0L, // Default value
         period = 20L // Default value
 )
