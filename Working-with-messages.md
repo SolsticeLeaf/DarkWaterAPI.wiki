@@ -89,6 +89,8 @@ public final class TestPlugin extends DarkWaterJavaPlugin {
 
 ```
 
+**Important note:** If, for example, you try to send a message with a key that does not exist, no error will occur. It will just send the name of that key.
+
 ## Replacement
 
 The MessagesUtils class in some methods supports the replacement of words in the text.
