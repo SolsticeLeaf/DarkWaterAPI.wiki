@@ -1,4 +1,4 @@
-In version **1.3.5**, it became possible to receive data via Rest. By default, plugins pass authors, description, version, main version.
+By default, plugins pass authors, description, version, main version.
 
 To change the transferred data, it is necessary to overwrite the **getPluginData()** method in the main class inherited from DarkWaterJavaPlugin.
 
@@ -6,7 +6,7 @@ To change the transferred data, it is necessary to overwrite the **getPluginData
 @Override
 public JSONObject getPluginData() {
    //org.json.simple.JSONObject
-   var map = new HashMap<String, String>();
+   HashMap<String, String>() map = new HashMap<>();
    map.put("test", "hello!");
    return new JSONObject(map);
 }
