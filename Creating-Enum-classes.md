@@ -7,7 +7,7 @@ Therefore, it is desirable to immediately create four Enum classes:
 
 2. Enum inherited from FilesKeys. This enum will allow you to work with files in the plugin folder. Also without the need to independently create a File object.
 
-3. Enum inherited from ConfigKeys. This enum will allow you to get values ​​from your config file without having to specify the path to the value via String.
+3. Enum inherited from YamlKeys. This enum will allow you to get values ​​from your config file without having to specify the path to the value via String.
 
 4. Enum inherited from PermissionKeys. This enum will allow you to check if a player has permissions without using String values. This enum is only used in the PlayerUtils class.
 
