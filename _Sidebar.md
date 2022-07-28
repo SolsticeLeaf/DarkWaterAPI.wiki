@@ -12,7 +12,7 @@
 
 ## Working with data
 - [Working with messages](Working-with-messages)
-- [interactive messages](interactive-messages)
+- [Interactive messages](interactive-messages)
 - [Working with config](Working-with-config)
 - [Working with Json and Yaml files](Working-with-Json-and-Yaml-files)
 - [Utility classes](Utility-classes)
