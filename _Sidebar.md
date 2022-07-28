@@ -3,7 +3,7 @@
 - [Install](Connecting-DarkWaterAPI)
 - [Configuration](Configuration)
 - [Plugin Commands](Plugin-Commands)
-- [Permissions](Permissions)
+- [Placeholders](Placeholders)
 
 ## Beginning of work
 - [Creating the Main class](Starting-class)
