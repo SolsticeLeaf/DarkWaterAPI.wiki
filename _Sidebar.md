@@ -7,7 +7,7 @@
 
 ## Beginning of work
 - [Creating the Main class](Creating-the-Main-class)
-- [Creating Enum classes](Creating-Enum-Keys)
+- [Creating Enum classes](Creating-Enum-classes)
 - [Sending logs](Sending-logs)
 
 ## Working with data
