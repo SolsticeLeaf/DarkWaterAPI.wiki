@@ -1,5 +1,3 @@
-### Default config:
-
 ```yaml
 locale.default: en # The default language if the player's language is not available on the server, or it has not been defined
 
