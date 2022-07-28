@@ -1,27 +1,27 @@
 ## Main
 - [Home](https://github.com/kiinse/DarkWaterAPI/wiki)
-- [Install](Connecting-DarkWaterAPI)
+- [Connecting-DarkWaterAPI](Connecting-DarkWaterAPI)
 - [Configuration](Configuration)
 - [Plugin Commands](Plugin-Commands)
 - [Placeholders](Placeholders)
 
 ## Beginning of work
-- [Creating the Main class](Starting-class)
-- [Creating Enum Keys](Creating-Classes-Containing-Various-Keys)
-- [Sending logs](Logging)
+- [Creating the Main class](Creating-the-Main-class)
+- [Creating Enum Keys](Creating-Enum-Keys)
+- [Sending logs](Sending-logs)
 
 ## Working with data
-- [Working with messages](Messages)
+- [Working with messages](Working-with-messages)
 - [interactive messages](interactive-messages)
-- [Working with config](Config)
-- [json and yaml files](Working-with-Json-and-Yaml-files)
-- [Utility classes](Utilities)
+- [Working with config](Working-with-config)
+- [Working with Json and Yaml files](Working-with-Json-and-Yaml-files)
+- [Utility classes](Utility-classes)
 - [Postgresql](Postgresql)
 
 ## Various amenities
-- [Player stats by mob kills](Statistics)
-- [Rest](Passing-Data-to-Rest)
-- [Placeholder indicators above the toolbar](Indicators)
-- [GUI](GUI)
-- [Commands](Commands)
-- [Schedule management](Bukkit-scheduler's)
+- [Statistics](Statistics)
+- [Passing Data to Rest](Passing-Data-to-Rest)
+- [Placeholder indicators above the toolbar](Placeholder-indicators-above-the-toolbar)
+- [Creating GUI](Creating-GUI)
+- [Creating commands](Creating-commands)
+- [Bukkit schedulers](Bukkit-schedulers)
