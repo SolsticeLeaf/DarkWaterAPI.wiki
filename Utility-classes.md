@@ -1,9 +1,7 @@
-DarkWaterAPI has four utility classes:
-
-**1. SendMessages sendMessages = new SendMessagesImpl(DarkWaterJavaPlugin);** - Send messages to all players
-
-**2. DarkWaterUtils** - Various utilities. Progress bar, taking all the blocks in the region, etc. (static)
-
-**3. ItemStackUtils itemUtils = new ItemStackUtilsImpl();** - Utilities for working with ItemStack and recipes
-
-**4. PlayerUtils** - Utilities for working with players. Getting the player's name, is the player moving, is the player jumping, sending messages, etc. (static)
+| Class                                                                       | Description                                   |
+|-----------------------------------------------------------------------------|-----------------------------------------------|
+| DarkWaterUtils (Static methods)                                             | Various utilities                             |
+| PlayerUtils (Static methods)                                                | Utilities for working with the Player class   |
+| VersionUtils (Static methods)                                               | Utilities for working with versions           |
+| ItemStackUtils itemstackUtils = new ItemStackUtilsImpl(DarkWaterJavaPlugin) | Utilities for working with ItemStack          |
+| RSADarkWater rsa = new RSAEncrypt()                                         | Easy work with RSA                            |
