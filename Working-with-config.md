@@ -25,7 +25,7 @@ public final class TestPlugin extends DarkWaterJavaPlugin {
 
 ```
 
-When specifying a key (In the case of the example - Config inherited from ConfigKeys) - the key is converted to lower case, and all underscores are replaced with dots.
+When specifying a key (In the case of the example - Config inherited from YamlKeys) - the key is converted to lower case, and all underscores are replaced with dots.
 
 ## Checking the config version
 
