@@ -2,7 +2,7 @@
 - [Home](https://github.com/kiinse/DarkWaterAPI/wiki)
 - [Connecting-DarkWaterAPI](Connecting-DarkWaterAPI)
 - [Configuration](Configuration)
-- [Plugin Commands](Plugin-Commands)
+- [Plugin commands](Plugin-Commands)
 - [Placeholders](Placeholders)
 
 ## Beginning of work
