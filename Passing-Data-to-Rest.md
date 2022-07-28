@@ -27,38 +27,3 @@ DarkWaterAPI also provides several REST services:
 
 *** - Disabled if REST authorization is disabled
 ```
-
-Items related to REST in the DarkWaterAPI config:
-
-```yaml
-rest.enable: false
-rest.port: 8080
-rest.name: darkwater
-
-rest.auth.enable: true # Enable and disable authentication for Rest requests. If it is disabled, then some requests will be disabled.
-rest.auth.type: BEARER # BEARER | BASIC
-
-rest.bearer.expire: 744 # Token expire in hours
-rest.bearer.secret: darkwater # Secret word for the HMAC256 algorithm when signing the token.
-rest.bearer.users:
-  - admin:admin # User:Password
-  - darkwater:darkwater # User:Password
-
-# To get a bearer token for a user, you need to send a no auth request to any Rest link.
-# The request header must contain the 'user' and 'password' parameters.
-# Attention: A token can only be obtained once per user.
-# The next time the token can be obtained either after the end of the previous one, or after the plugin is reloaded.
-
-rest.basic.login: darkwater
-rest.basic.password: darkwater
-
-rest.service.commands: true # Command Usage Service with REST
-rest.service.code: true # Code generator for players when requested via REST
-
-rest.encrypted.data: true # Accept encrypted data via REST or not
-
-# Encrypted data REST: localhost:port/darkwater/code?uuid={ENCRYPTED Player name}&exponent={RSA Exponent}&modulus={RSA Modulus}
-# Decrypted data REST: localhost:port/darkwater/code?uuid={Player name}&exponent={RSA Exponent}&modulus={RSA Modulus}
-# This parameter applies to command and code services
-# To get darkwater public key REST: localhost:port/darkwater/code || localhost:port/darkwater/execute
-```
