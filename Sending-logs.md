@@ -1,5 +1,5 @@
 The main class inheriting from DarkWaterJavaPlugin has a **sendLog** method.
-This method supports colored text that is not displayed (and does not interfere with reading) of the log file.
+This method supports colored text that is not displayed (and does not interfere with reading) in the log file.
 
 ```java
 public final class TestPlugin extends DarkWaterJavaPlugin {
