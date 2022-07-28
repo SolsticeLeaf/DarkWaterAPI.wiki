@@ -1,4 +1,6 @@
-Interactive messages have been added in version **1.4.0**. To use them, you need to write the following in the message files in the required message:
+
+
+To use interactive messages, you need to write the following in the message files in the required message:
 
 ```html
 <CMD=/command::This is a command>Click me</CMD>
@@ -16,18 +18,20 @@ Interactive messages have been added in version **1.4.0**. To use them, you need
 
 When using this function, it is not necessary to specify "::Text" for the context menu. If this text is not specified, hover will display what is running.
 
-To send an interactive message, you must use the SendMessage class.
+## Sending interactive messages
+
+To send an interactive message, you must use the MessagesUtils class.
 
 ```java
-SendMessages sendMessages = new SendMessagesImpl(plugin);
-sendMessages.sendMessageWithPrefix(player, Message.INTERACTIVE_TEST);
+MessagesUtils messagesUtils = new MessagesUtilsImpl(this);
+messagesUtils.sendMessageWithPrefix(player, Message.INTERACTIVE_TEST);
 ```
 
-"en.json" file in "messages" folder
+### "en.json" file in "messages" folder
 
 ```json
 {
-   "prefix": "&b[Plugin Prefix]: ",
-   "interactive_test": "<CMD=/command::&6Command Example>&aCommand</CMD>, <URL=https://google.com/::&6Url Example>&aURL</URL>, <HOVER=&6Hover example>&aHover </HOVER>, <COPY=Hello World!::&6Copy Example>&aCopy</COPY>"
+   "prefix": "&b[&6DarkWaterAPI&b]: ",
+   "interactive_test": "<CMD=/command::&6Command Example>&aCommand</CMD>, <URL=https://kiinse.me/::&6Url Example>&aURL</URL>, <HOVER=&6Hover example>&aHover </HOVER>, <COPY=Hello World!::&6Copy Example>&aCopy</COPY>"
 }
 ```
