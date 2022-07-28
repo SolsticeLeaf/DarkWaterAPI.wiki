@@ -44,7 +44,7 @@ public final class TestPlugin extends DarkWaterJavaPlugin {
         // Initializing Scheduler
 
         schedulersManager.registerScheduler(testScheduler);
-        // Registering Scheduler
+        // Registering Scheduler and turn it on
     }
 
     @Override
