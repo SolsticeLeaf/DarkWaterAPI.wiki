@@ -1,8 +1,8 @@
 ## Main
 - [Home](https://github.com/kiinse/DarkWaterAPI/wiki)
-- [Connecting-DarkWaterAPI](Connecting-DarkWaterAPI)
+- [Connecting DarkWaterAPI](Connecting-DarkWaterAPI)
 - [Configuration](Configuration)
-- [Plugin commands](Plugin-Commands)
+- [Plugin commands](Plugin-commands)
 - [Placeholders](Placeholders)
 
 ## Beginning of work
