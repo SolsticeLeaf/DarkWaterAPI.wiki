@@ -1,6 +1,7 @@
-When the plugin is launched, the "config.yml" file is automatically copied from the jar to the plugin folder. If "config.yml" is missing, then an empty file is created in the plugin folder.
-To work with config = you need to call getConfiguration() in the main class.
+When the plugin is launched, the "config.yml" file is automatically copied from the jar (from the resources folder) to the plugin folder on the server.  
+If "config.yml" is missing, then an empty file is created in the plugin folder. (If you don't want this, you can override the start() method, but first look at what it contains.)
 
+To work with config = you need to call getConfiguration() in the main class.
 
 ```java
 public final class TestPlugin extends DarkWaterJavaPlugin {
