@@ -1,6 +1,9 @@
 ## Messaging files
 
-When the plugin is launched, the "messages" folder from the jar is automatically copied to the plugin folder. If "messages" is missing, then an empty folder is created in the plugin directory. The "messages" folder should contain json files named "Language.json". For example: "en.json" and "ru.json". The folder must be in the resources directory. 
+When the plugin is launched, the "messages" folder from the jar is automatically copied to the plugin folder.  
+If "messages" is missing, then an empty folder is created in the plugin directory. (If you don't want this, you can override the start() method in DarkWaterJavaPlugin, but first look at what it contains.)
+
+The "messages" folder should contain json files named "Language.json". For example: "en.json" and "ru.json". The folder must be in the resources directory. 
 
 File structure in the end:
 
