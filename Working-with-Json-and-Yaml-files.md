@@ -35,3 +35,7 @@ public class TestYaml extends YamlFile {
 ```
 
 In both cases, if the specified file is not in the plugin jar and cannot be copied from it, then a new, empty file will be created in the plugin folder.
+
+## Custom file class
+
+If necessary, you yourself can inherit the abstract class "FilesManager" and make a class to work with any type of files.
