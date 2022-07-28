@@ -1,3 +1,5 @@
+## Create scheduler
+
 DarkWaterAPI provides a convenient Bukkit Scheduler control.
 Each scheduler must have its own class inherited from Scheduler.
 
@@ -7,9 +9,9 @@ Each scheduler must have its own class inherited from Scheduler.
         delay = 0L, // Default value
         period = 20L // Default value
 )
-public class TestSchedule extends Scheduler {
+public class TestScheduler extends Scheduler {
 
-    public TestSchedule(DarkWaterJavaPlugin plugin) {
+    public TestScheduler(DarkWaterJavaPlugin plugin) {
         super(plugin);
     }
 
@@ -23,6 +25,7 @@ public class TestSchedule extends Scheduler {
         // Code that runs every second
     }
 ```
+## Register scheduler
 
 Then we register it in the SchedulersManager
 
@@ -30,21 +33,28 @@ Then we register it in the SchedulersManager
 public final class TestPlugin extends DarkWaterJavaPlugin {
 
     private SchedulersManager schedulersManager;
+    private Scheduler testScheduler;
 
     @Override
     public void onStart() throws Exception {
         schedulersManager = getDarkWaterAPI().getSchedulersManager();
-        schedulersManager.registerScheduler(new TestSchedule(this));
+        // Getting SchedulersManager from DarkWaterAPI
+        
+        testScheduler = new TestScheduler(this);
+        // Initializing Scheduler
+
+        schedulersManager.registerScheduler(testScheduler);
+        // Registering Scheduler
     }
 
     @Override
     public void onStop() throws Exception {
-        schedulersManager.unregister(new TestSchedule(this));
+        schedulersManager.unregister(testScheduler);
+        // Unregistering Scheduler and turn it off
     }
 
     public void manuallyStart() {
-      // It is also possible to run this class yourself.
-      Scheduler scheduler = new TestSchedule(plugin);
+      // It is also possible to run this Scheduler yourself.
       scheduler
               .setName("Name")
               .setPeriod(20L)
