@@ -1,4 +1,4 @@
-## Files
+## Classes
 
 Most of the methods in the classes for working with config, messages and files require keys in the form of Enum classes.  
 Therefore, it is desirable to immediately create four Enum classes:
@@ -11,7 +11,7 @@ Therefore, it is desirable to immediately create four Enum classes:
 
 4. Enum inherited from PermissionKeys. This enum will allow you to check if a player has permissions without using String values. This enum is only used in the PlayerUtils class.
 
-## Why enums?
+## Why Enums?
 
 Of course, you might be asking, "Why don't you like String? Did he humiliate you?".  
 I insist on using Enum instead of specifying String for three main reasons:
