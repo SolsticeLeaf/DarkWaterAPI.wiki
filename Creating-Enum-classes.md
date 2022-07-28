@@ -3,13 +3,12 @@
 Most of the methods in the classes for working with config, messages and files require keys in the form of Enum classes.  
 Therefore, it is desirable to immediately create four Enum classes:
 
-1. Enum inherited from MessageKeys. This enum will allow you to send messages from your locale files without using String keys.
-
-2. Enum inherited from FilesKeys. This enum will allow you to work with files in the plugin folder. Also without the need to independently create a File object.
-
-3. Enum inherited from YamlKeys. This enum will allow you to get values ​​from your config file without having to specify the path to the value via String.
-
-4. Enum inherited from PermissionKeys. This enum will allow you to check if a player has permissions without using String values. This enum is only used in the PlayerUtils class.
+| Enum inherited from                                    | Description                                   |
+|--------------------------------------------------------|-----------------------------------------------|
+| MessageKeys                                            | This enum will allow you to send messages from your locale files without using String keys.                             |
+| FilesKeys                                              | This enum will allow you to work with files in the plugin folder. Also without the need to independently create a File object.   |
+| YamlKeys                                               | This enum will allow you to get values ​​from your config file without having to specify the path to the value via String.           |
+| PermissionKeys | This enum will allow you to check if a player has permissions without using String values. This enum is only used in the PlayerUtils class.  |
 
 ## Why Enums?
 
