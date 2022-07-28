@@ -1,3 +1,5 @@
+## Messaging files
+
 When the plugin is launched, the "messages" folder from the jar is automatically copied to the plugin folder. If "messages" is missing, then an empty folder is created in the plugin directory. The "messages" folder should contain json files named "Language.json". For example: "en.json" and "ru.json". The folder must be in the resources directory. 
 
 File structure in the end:
@@ -10,8 +12,27 @@ File structure in the end:
         └── ru.json
 ```
 
-To work with messages, you need to call getMessages() and getLocales() from DarkWaterAPI in the main class.
+### File "en.json":
 
+```json
+{
+  "prefix": "&b[&6DarkWaterAPI&b]: ",
+  "message_hello": "Hello player!"
+}
+```
+
+### File "ru.json":
+
+```json
+{
+  "prefix": "&b[&6DarkWaterAPI&b]: ",
+  "message_hello": "Привет, игрок!"
+}
+```
+
+## Sending messages
+
+To work with messages, you need to call getMessages() and getLocales() from DarkWaterAPI in the main class.
 
 ```java
 public final class TestPlugin extends DarkWaterJavaPlugin { // Main class
@@ -27,8 +48,8 @@ public final class TestPlugin extends DarkWaterJavaPlugin { // Main class
     }
 
     private void sendMessageToPlayer(Player player) {
-        SendMessages sendMessages = new SendMessagesImpl(this);
-        sendMessages.sendMessageWithPrefix(player, Message.MESSAGE_HELLO); // We send to player the message "message_hello" from the json file.
+        MessagesUtils messagesUtils = new MessagesUtilsImpl(this);
+        messagesUtils.sendMessageWithPrefix(player, Message.MESSAGE_HELLO); // We send to player the message "message_hello" from the json file.
         // This text will correspond to the selected localization of the player.
     }
 }
@@ -51,59 +72,42 @@ public final class TestPlugin extends DarkWaterJavaPlugin {
     }
 
     private void sendMessageToPlayer(Player player) {
-        Messages messages = getMessages(); // We receive messages
-        PlayerLocale locales = getDarkWaterAPI().getLocales(); // We get the players' localizations (You can use DarkWaterAPI.getInstance() instead of getDarkWaterAPI())
-        player.sendMessage(messages.getComponentMessage(locales.getPlayerLocale(player), Message.MESSAGE_HELLO)); // Send a message_hello message from a file according to the player's language
+        Messages messages = getMessages();
+        // We receive messages
+
+        PlayerLocales locales = getDarkWaterAPI().getPlayerLocales();
+        // We get the players localizations (You can use DarkWaterAPI.getInstance() instead of getDarkWaterAPI())
+
+        player.sendMessage(messages.getComponentMessage(locales.getPlayerLocale(player), Message.MESSAGE_HELLO));
+        // Send a message_hello message from a file according to the player's language
     }
 
 }
 
 ```
 
-------------------------------
+## Replacement
 
-File "en.json":
-
-```json
-{
-  "prefix": "message prefix",
-  "message_hello": "Hello player!"
-}
-```
-
-File "ru.json":
-
-```json
-{
-  "prefix": "message prefix",
-  "message_hello": "Привет, игрок!"
-}
-```
-
-------------------------------
-
-The SendMessages class in some methods supports the replacement of words in the text.
+The MessagesUtils class in some methods supports the replacement of words in the text.
 For example, we have in the message files the key "test_message": "Hi, {PLAYER}".
 There are two ways to replace "{PLAYER}" in this message:
 
-**First:**
+### First:
 
 Using the "Replace" enum which was inherited from the ReplaceKeys interface
 
 ```java
-SendMessages sendMessages = new SendMessagesImpl(plugin);
-sendMessages.sendMessageWithPrefix(player, Message.TEST_MESSAGE, Replace.PLAYER, PlayerUtils.getPlayerName(player));
+MessagesUtils messagesUtils = new MessagesUtilsImpl(this);
+messagesUtils.sendMessageWithPrefix(player, Message.TEST_MESSAGE, Replace.PLAYER, PlayerUtils.getPlayerName(player));
 ```
 
-------------------------------
-
-**Second:**
+### Second:
 
 Using a regular string
 
 ```java
-SendMessages sendMessages = new SendMessagesImpl(plugin);
-sendMessages.sendMessageWithPrefix(player, Message.TEST_MESSAGE, "{PLAYER}", PlayerUtils.getPlayerName(player));
+MessagesUtils messagesUtils = new MessagesUtilsImpl(this);
+messagesUtils.sendMessageWithPrefix(player, Message.TEST_MESSAGE, "{PLAYER}", PlayerUtils.getPlayerName(player));
 ```
 
 In both cases, the word "{PLAYER}" will be replaced with the player's name.
