@@ -1,7 +1,7 @@
 DarkWaterAPI provides tools for creating GUIs.
 To do this, you need to create a class that inherits from GUI.
 
-First, let's create some object that will be located in the GUI.
+First, let's create some items that will be located in the GUI.
 
 ```java
 public class ExitItem implements GuiItem {
@@ -60,4 +60,4 @@ It remains only to call it during some action (For example, in a command):
 new TestGUI(27, messages.getStringMessage(player, Message.TESTGUI_NAME)).open(player);
 ```
 
-All is ready. A GUI of 27 slots will be opened with the name under the key "testgui_name" in the message files, in which the first slot and the last two will contain our subject
+All is ready. A GUI of 27 slots will be opened with the name under the key "testgui_name" in the message files, in which the first slot and the last two will contain our item
