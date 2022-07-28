@@ -13,7 +13,7 @@ Therefore, it is desirable to immediately create four Enum classes:
 
 ## Why Enums?
 
-Of course, you might be asking, "Why don't you like String? Did he humiliate you?".  
+Of course, you might be asking, "Why don't you like String? Did it humiliate you?".  
 I insist on using Enum instead of specifying String for three main reasons:
 
 1. Beauty. Enum doesn't clutter up the overall look of the code as much as String. It's more pleasing to the eye.
