@@ -1,10 +1,16 @@
-**Beginning of work**
-- [Connecting DarkWaterAPI to the plugin](Connecting-DarkWaterAPI)
+## Main
+- [Home](https://github.com/kiinse/DarkWaterAPI/wiki)
+- [Install](Connecting-DarkWaterAPI)
+- [Configuration](Configuration)
+- [Commands](Commands)
+- [Permissions](Permissions)
+
+## Beginning of work
 - [Creating the Main class](Starting-class)
 - [Creating Enum Keys](Creating-Classes-Containing-Various-Keys)
 - [Sending logs](Logging)
 
-**Working with data**
+## Working with data
 - [Working with messages](Messages)
 - [interactive messages](interactive-messages)
 - [Working with config](Config)
@@ -12,7 +18,7 @@
 - [Utility classes](Utilities)
 - [Postgresql](Postgresql)
 
-**Various amenities**
+## Various amenities
 - [Player stats by mob kills](Statistics)
 - [Rest](Passing-Data-to-Rest)
 - [Placeholder indicators above the toolbar](Indicators)
