@@ -19,7 +19,7 @@
 - [Postgresql](Postgresql)
 
 ## Various amenities
-- [Statistics](Statistics)
+- [Working with player stats](Statistics)
 - [Passing Data to Rest](Passing-Data-to-Rest)
 - [Placeholder indicators above the toolbar](Placeholder-indicators-above-the-toolbar)
 - [Creating GUI](Creating-GUI)
