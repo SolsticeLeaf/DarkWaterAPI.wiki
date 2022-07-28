@@ -32,7 +32,7 @@ File structure in the end:
 
 ## Sending messages
 
-To work with messages, you need to call getMessages() and getLocales() from DarkWaterAPI in the main class.
+To send messages you just need to initialize the MessagesUtils class:
 
 ```java
 public final class TestPlugin extends DarkWaterJavaPlugin { // Main class
@@ -55,8 +55,8 @@ public final class TestPlugin extends DarkWaterJavaPlugin { // Main class
 }
 ```
 
-When specifying a key (In the case of the example - Message, inherited from Messageskeys) - the key is converted to lowercase.
-You can also get text from a file without sending it to the player using the **getMessages()** and **getLocales()** methods in DarkWaterAPI:
+When specifying a key (In the case of the example - Message, inherited from Messageskeys) - the key is converted to lowercase.  
+You can also get text from a file using the **getMessages()** and **getLocales()** methods in DarkWaterAPI:
 
 ```java
 public final class TestPlugin extends DarkWaterJavaPlugin {
