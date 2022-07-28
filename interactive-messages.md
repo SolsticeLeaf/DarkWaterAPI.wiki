@@ -1,4 +1,10 @@
+## What's this?
 
+Interactive messages are special tags in your message files.
+
+Thanks to these HTML-like tags, you (and the users of your plugin) can set interesting properties in the text of your posts. For example, opening a URL on click, Copying text, etc.
+
+## How to use it?
 
 To use interactive messages, you need to write the following in the message files in the required message:
 
