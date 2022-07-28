@@ -1,9 +1,20 @@
-When the plugin is launched, the "messages" folder from the jar is automatically copied to the plugin folder. If "messages" is missing, then an empty folder is created in the plugin directory. The "messages" folder should contain json files named "Language.json". For example: "en.json". The folder must be in the resources directory.
+When the plugin is launched, the "messages" folder from the jar is automatically copied to the plugin folder. If "messages" is missing, then an empty folder is created in the plugin directory. The "messages" folder should contain json files named "Language.json". For example: "en.json" and "ru.json". The folder must be in the resources directory. 
+
+File structure in the end:
+
+```txt
+.
+└── resources
+    └── messages
+        ├── en.json
+        └── ru.json
+```
+
 To work with messages, you need to call getMessages() and getLocales() from DarkWaterAPI in the main class.
 
 
 ```java
-public final class TestPlugin extends DarkWaterJavaPlugin {
+public final class TestPlugin extends DarkWaterJavaPlugin { // Main class
 
     @Override
     public void onStart() throws Exception {
@@ -18,9 +29,9 @@ public final class TestPlugin extends DarkWaterJavaPlugin {
     private void sendMessageToPlayer(Player player) {
         SendMessages sendMessages = new SendMessagesImpl(this);
         sendMessages.sendMessageWithPrefix(player, Message.MESSAGE_HELLO); // We send to player the message "message_hello" from the json file.
+        // This text will correspond to the selected localization of the player.
     }
 }
-
 ```
 
 When specifying a key (In the case of the example - Message, inherited from Messageskeys) - the key is converted to lowercase.
@@ -39,7 +50,7 @@ public final class TestPlugin extends DarkWaterJavaPlugin {
         // Shutdown code
     }
 
-private void sendMessageToPlayer(Player player) {
+    private void sendMessageToPlayer(Player player) {
         Messages messages = getMessages(); // We receive messages
         PlayerLocale locales = getDarkWaterAPI().getLocales(); // We get the players' localizations (You can use DarkWaterAPI.getInstance() instead of getDarkWaterAPI())
         player.sendMessage(messages.getComponentMessage(locales.getPlayerLocale(player), Message.MESSAGE_HELLO)); // Send a message_hello message from a file according to the player's language
