@@ -43,7 +43,7 @@ public final class TestPlugin extends DarkWaterJavaPlugin {
         testScheduler = new TestScheduler(this);
         // Initializing Scheduler
 
-        schedulersManager.registerScheduler(testScheduler);
+        schedulersManager.register(testScheduler);
         // Registering Scheduler and turn it on
     }
 
