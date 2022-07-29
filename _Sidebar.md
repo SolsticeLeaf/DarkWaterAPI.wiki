@@ -20,7 +20,6 @@
 
 ## Various amenities
 - [Working with player stats](Working-with-player-stats)
-- [Passing Data to Rest](Passing-Data-to-Rest)
 - [Placeholder indicators above the toolbar](Placeholder-indicators-above-the-toolbar)
 - [Creating GUI](Creating-GUI)
 - [Creating commands](Creating-commands)
