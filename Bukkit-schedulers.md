@@ -24,6 +24,7 @@ public class TestScheduler extends Scheduler {
     public void run() {
         // Code that runs every second
     }
+}
 ```
 ## Register scheduler
 
