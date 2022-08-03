@@ -51,7 +51,7 @@ public final class TestPlugin extends DarkWaterJavaPlugin { // Main class
     }
 
     private void sendMessageToPlayer(Player player) {
-        MessagesUtils messagesUtils = new MessagesUtilsImpl(this);
+        MessagesUtils messagesUtils = new DarkMessagesUtils(this);
         messagesUtils.sendMessageWithPrefix(player, Message.MESSAGE_HELLO); // We send to player the message "message_hello" from the json file.
         // This text will correspond to the selected localization of the player.
     }
@@ -79,9 +79,9 @@ public final class TestPlugin extends DarkWaterJavaPlugin {
         // We receive messages
 
         PlayerLocales locales = getDarkWaterAPI().getPlayerLocales();
-        // We get the players localizations (You can use DarkWaterAPI.getInstance() instead of getDarkWaterAPI())
+        // We get the players localizations
 
-        player.sendMessage(messages.getComponentMessage(locales.getPlayerLocale(player), Message.MESSAGE_HELLO));
+        player.sendMessage(messages.getStringMessageWithPrefix(locales.getLocale(player), Message.MESSAGE_HELLO));
         // Send a message_hello message from a file according to the player's language
     }
 
