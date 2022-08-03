@@ -8,6 +8,9 @@ If "config.yml" is missing, then an empty file is created in the plugin folder. 
 To work with config = you need to call getConfiguration() in the main class.
 
 ```java
+import kiinse.plugins.darkwaterapi.api.DarkWaterJavaPlugin;
+import kiinse.plugins.darkwaterapi.api.files.filemanager.YamlFile;
+
 public final class TestPlugin extends DarkWaterJavaPlugin {
 
     @Override
