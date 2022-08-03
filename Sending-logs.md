@@ -2,6 +2,8 @@ The main class inheriting from DarkWaterJavaPlugin has a **sendLog** method.
 This method supports colored text that is not displayed (and does not interfere with reading) in the log file.
 
 ```java
+import kiinse.plugins.darkwaterapi.api.DarkWaterJavaPlugin;
+
 public final class TestPlugin extends DarkWaterJavaPlugin {
 
     @Override
