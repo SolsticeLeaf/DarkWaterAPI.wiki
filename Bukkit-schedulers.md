@@ -4,6 +4,10 @@ DarkWaterAPI provides a convenient Bukkit Scheduler control.
 Each scheduler must have its own class inherited from Scheduler.
 
 ```java
+import kiinse.plugins.darkwaterapi.api.DarkWaterJavaPlugin;
+import kiinse.plugins.darkwaterapi.api.schedulers.Scheduler;
+import kiinse.plugins.darkwaterapi.api.schedulers.SchedulerData;
+
 @SchedulerData(
         name = "TestSchedule", // The default value here is a set of random characters
         delay = 0L, // Default value
@@ -31,6 +35,10 @@ public class TestScheduler extends Scheduler {
 Then we register it in the SchedulersManager
 
 ```java
+import kiinse.plugins.darkwaterapi.api.DarkWaterJavaPlugin;
+import kiinse.plugins.darkwaterapi.api.schedulers.Scheduler;
+import kiinse.plugins.darkwaterapi.api.schedulers.SchedulersManager;
+
 public final class TestPlugin extends DarkWaterJavaPlugin {
 
     private SchedulersManager schedulersManager;
@@ -40,7 +48,7 @@ public final class TestPlugin extends DarkWaterJavaPlugin {
     public void onStart() throws Exception {
         schedulersManager = getDarkWaterAPI().getSchedulersManager();
         // Getting SchedulersManager from DarkWaterAPI
-        
+
         testScheduler = new TestScheduler(this);
         // Initializing Scheduler
 
@@ -55,14 +63,12 @@ public final class TestPlugin extends DarkWaterJavaPlugin {
     }
 
     public void manuallyStart() {
-      // It is also possible to run this Scheduler yourself.
-      scheduler
-              .setName("Name")
-              .setPeriod(20L)
-              .setDelay(0L)
-              .start();
+        // It is also possible to run this Scheduler yourself.
+        testScheduler
+                .setName("Name")
+                .setPeriod(20L)
+                .setDelay(0L)
+                .start();
     }
-
 }
-
 ```
