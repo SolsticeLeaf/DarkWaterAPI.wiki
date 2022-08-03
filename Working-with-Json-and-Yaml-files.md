@@ -3,17 +3,22 @@ DarkWaterAPI has two classes "JsonFile" and "YamlFile" inherited from "FilesMana
 ## Get json from file example
 
 ```java
+import kiinse.plugins.darkwaterapi.api.DarkWaterJavaPlugin;
+import kiinse.plugins.darkwaterapi.api.exceptions.JsonFileException;
+import kiinse.plugins.darkwaterapi.api.files.filemanager.JsonFile;
+import org.json.JSONObject;
+
 public class TestJson {
 
     private final JsonFile jsonFile;
     private final JSONObject jsonObject;
 
-    public TestJson(DarkWaterJavaPlugin plugin) {
+    public TestJson(DarkWaterJavaPlugin plugin) throws JsonFileException {
         this.jsonFile = new JsonFile(plugin, File.DATA_JSON);
         this.jsonObject = jsonFile.getJsonFromFile();
     }
 
-    public void save() throws IOException {
+    public void save() throws JsonFileException{
         jsonFile.saveJsonToFile(jsonObject);
     }
 }
@@ -22,6 +27,9 @@ public class TestJson {
 ## Get yaml from file example
 
 ```java
+import kiinse.plugins.darkwaterapi.api.DarkWaterJavaPlugin;
+import kiinse.plugins.darkwaterapi.api.files.filemanager.YamlFile;
+
 public class TestYaml extends YamlFile {
 
     public TestYaml(DarkWaterJavaPlugin plugin) {
