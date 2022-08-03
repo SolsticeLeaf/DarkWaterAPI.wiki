@@ -38,6 +38,10 @@ File structure in the end:
 To send messages you just need to initialize the MessagesUtils class:
 
 ```java
+import kiinse.plugins.darkwaterapi.api.DarkWaterJavaPlugin;
+import kiinse.plugins.darkwaterapi.api.files.messages.MessagesUtils;
+import kiinse.plugins.darkwaterapi.core.files.messages.DarkMessagesUtils;
+
 public final class TestPlugin extends DarkWaterJavaPlugin { // Main class
 
     @Override
@@ -62,6 +66,10 @@ When specifying a key (In the case of the example - Message, inherited from Mess
 You can also get text from a file using the **getMessages()** and **getLocales()** methods in DarkWaterAPI:
 
 ```java
+import kiinse.plugins.darkwaterapi.api.DarkWaterJavaPlugin;
+import kiinse.plugins.darkwaterapi.api.files.messages.Messages;
+import kiinse.plugins.darkwaterapi.api.files.locale.PlayerLocales;
+
 public final class TestPlugin extends DarkWaterJavaPlugin {
 
     @Override
