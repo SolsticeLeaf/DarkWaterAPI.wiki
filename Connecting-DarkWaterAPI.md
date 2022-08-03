@@ -14,8 +14,8 @@ To connect DarkWaterAPI to the plugin via Maven, you need to write the following
 
 <dependencies>
   <dependency>
-    <groupId>kiinse.plugins.api</groupId>
-    <artifactId>DarkWaterAPI</artifactId>
+    <groupId>kiinse.plugins.darkwaterapi</groupId>
+    <artifactId>darkwater-core</artifactId>
     <version>ENTER_VERSION_HERE</version>
     <scope>provided</scope>
   </dependency>
@@ -32,7 +32,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'kiinse.plugins.api:DarkWaterAPI:ENTER_VERSION_HERE'
+    compileOnly kiinse.plugins.darkwaterapi:darkwater-core:ENTER_VERSION_HERE'
 }
 ```
 
