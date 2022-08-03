@@ -3,16 +3,23 @@
 DarkWaterAPI makes it easier to create commands.
 
 ```java
-public class TestCommands implements CommandClass {
+import kiinse.plugins.darkwaterapi.api.commands.Command;
+import kiinse.plugins.darkwaterapi.api.commands.DarkCommand;
+import kiinse.plugins.darkwaterapi.api.commands.SubCommand;
+import org.bukkit.command.CommandSender;
+import org.jetbrains.annotations.NotNull;
+
+// @Command(command = "test", permission = "test.command.first") - This can also be done if you do not want to do any actions on the command without arguments
+public class TestCommands implements DarkCommand {
 
     @Override
-    @Command(command = "/test 1", permission = "test.command.first")
-    public void mainCommand(CommandSender sender, String[] args) {
-        // Actions for the /test 1 command
+    @Command(command = "test", permission = "test.command.first")
+    public void command(@NotNull CommandSender commandSender, @NotNull String[] strings) {
+        // Actions for the /test command
     }
 
-    @Command(command = "/test 2", permission = "test.command.second", parameters = 1, disallowNonPlayer = true)
-    public void enable(CommandSender sender, String[] args) {
+    @SubCommand(command = "2", permission = "test.command.second", parameters = 1, disallowNonPlayer = true)
+    public void command2(CommandSender sender, String[] args) {
         // Actions on the /test 2 <argument> command, which is only allowed to users (Cannot be executed from the console). The specified argument will be in args[0]
     }
 }
@@ -25,19 +32,20 @@ If the user does not have rights to this command (or there are not enough argume
 It remains only to register this command in the main class.
 
 ```java
-public final class TestPlugin extends DarkWaterJavaPlugin {
+import kiinse.plugins.darkwaterapi.api.DarkWaterJavaPlugin;
+import kiinse.plugins.darkwaterapi.core.commands.CommandManager;
+
+public class TestPlugin extends DarkWaterJavaPlugin {
 
     @Override
     public void onStart() throws Exception {
         CommandManager commandManager = new CommandManager(this);
-        commandManager.registerCommands(new TestCommands());
+        commandManager.registerCommand(new TestCommands());
     }
 
     @Override
     public void onStop() throws Exception {
         // Shutdown code
     }
-
 }
-
 ```
