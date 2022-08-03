@@ -1,14 +1,29 @@
 DarkWaterAPI provides an easier way to create a connection to Postgresql. To do this, you need to make a class that inherits from Postgresql. JOOQ is used to communicate with Postgresql
 
 ```java
+import kiinse.plugins.darkwaterapi.api.DarkWaterJavaPlugin;
+import kiinse.plugins.darkwaterapi.api.databases.Postgresql;
+import kiinse.plugins.darkwaterapi.api.databases.SQLConnectionSettings;
+import kiinse.plugins.darkwaterapi.api.files.filemanager.YamlFile;
+import org.jetbrains.annotations.NotNull;
+import org.jooq.DSLContext;
+import org.postgresql.Driver;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
 public class TestSQL extends Postgresql {
 
-    public TestSQL(DarkWaterJavaPlugin plugin) throws Exception {
+    private final YamlFile config;
+
+    public TestSQL(@NotNull DarkWaterJavaPlugin plugin) throws SQLException {
         super(plugin);
+        this.config = plugin.getConfiguration();
     }
 
     @Override
-    public void createDataBases(DSLContext context) {
+    public void createDataBases(@NotNull DSLContext context) {
         context.createTableIfNotExists(Players.PLAYERS)
                 .columns(Players.PLAYERS.ID)
                 .columns(Players.PLAYERS.UUID)
@@ -20,33 +35,28 @@ public class TestSQL extends Postgresql {
     }
 
     @Override
-    public Connection registerConnection(SQLConnectionSettings settings) throws Exception {
+    public @NotNull Connection registerConnection(@NotNull SQLConnectionSettings settings) throws SQLException {
         DriverManager.registerDriver(new Driver()); // Register the org.postgresql.Driver
         return DriverManager.getConnection(getURL(settings) + settings.getDbName(), getProperties(settings));
         // Create a connection
     }
-}
-```
 
-By default, the data is taken from the pg.host, pg.port, pg.dbname, pg.login, pg.password lines in the plugin config (the main thing is not to forget to add them to the config). If necessary, you can override the getSettings method in the same Postgresql-derived class.
-
-```java
-@Override
-public SQLConnectionSettings getSettings(DarkWaterJavaPlugin plugin) {
-        YamlFile config = plugin.getConfiguration();
+    @Override
+    public @NotNull SQLConnectionSettings getSettings(@NotNull DarkWaterJavaPlugin darkWaterJavaPlugin) {
         return new SQLConnectionSettings()
-                          .setHost(config.getString(Config.PG_HOST))
-                          .setPort(config.getString(Config.PG_PORT))
-                          .setDbName(config.getString(Config.PG_DBNAME))
-                          .setLogin(config.getString(Config.PG_LOGIN))
-                          .setPassword(config.getString(Config.PG_PASSWORD))
-                          .setURLDriver("postgresql");
+                .setDbName(config.getString(Config.PG_DBNAME))
+                .setHost(config.getString(Config.PG_HOST))
+                .setLogin(config.getString(Config.PG_LOGIN))
+                .setPassword(config.getString(Config.PG_PASSWORD));
+        // Specify connection data. In this case, they are taken from the config.
+    }
 }
 ```
-
 It remains only to call this class and do something with it.
 
 ```java
+import kiinse.plugins.darkwaterapi.api.DarkWaterJavaPlugin;
+
 public final class TestPlugin extends DarkWaterJavaPlugin {
 
    private TestSQL sql;
@@ -59,7 +69,11 @@ public final class TestPlugin extends DarkWaterJavaPlugin {
 
     @Override
     public void onStop() throws Exception {
-        new SQLCloseConnection(sql.getConnection()); // Closing the connection to Postgresql
+        Connection connection = sql.getConnection();
+        if (connection != null && !connection.isClosed()) {
+                connection.close();
+        }
+        // Closing the connection to Postgresql
     }
 
 }
