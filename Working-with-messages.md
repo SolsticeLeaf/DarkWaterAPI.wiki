@@ -102,7 +102,7 @@ There are two ways to replace "{PLAYER}" in this message:
 Using the "Replace" enum which was inherited from the ReplaceKeys interface
 
 ```java
-MessagesUtils messagesUtils = new MessagesUtilsImpl(this);
+MessagesUtils messagesUtils = new DarkMessagesUtils(this);
 messagesUtils.sendMessageWithPrefix(player, Message.TEST_MESSAGE, Replace.PLAYER, PlayerUtils.getPlayerName(player));
 ```
 
@@ -111,7 +111,7 @@ messagesUtils.sendMessageWithPrefix(player, Message.TEST_MESSAGE, Replace.PLAYER
 Using a regular string
 
 ```java
-MessagesUtils messagesUtils = new MessagesUtilsImpl(this);
+MessagesUtils messagesUtils = new DarkMessagesUtils(this);
 messagesUtils.sendMessageWithPrefix(player, Message.TEST_MESSAGE, "{PLAYER}", PlayerUtils.getPlayerName(player));
 ```
 
