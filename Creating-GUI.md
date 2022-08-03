@@ -4,12 +4,18 @@ To do this, you need to create a class that inherits from GUI.
 First, let's create some items that will be located in the GUI.
 
 ```java
+import kiinse.plugins.darkwaterapi.api.gui.GuiAction;
+import kiinse.plugins.darkwaterapi.api.gui.GuiItem;
+import org.bukkit.Material;
+import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.NotNull;
+
 public class ExitItem implements GuiItem {
 
     private final int slot;
 
     public ExitItem(int slot) {
-        this slot = slot; // Slot where the item will be
+        this.slot = slot; // Slot where the item will be
     }
 
     @Override
@@ -18,22 +24,19 @@ public class ExitItem implements GuiItem {
     }
 
     @Override
-    public ItemStack itemStack() {
+    public @NotNull ItemStack itemStack() {
         return new ItemStack(Material.BARRIER); // Return the item type
     }
 
     @Override
-    public String name() {
+    public @NotNull String name() {
         return "Exit"; //Return the name of the item
     }
 
     @Override
-    public GuiAction action() {
-        return new GuiAction() {
-            @Override
-            public void click(Player player) {
-                // Running code
-            }
+    public @NotNull GuiAction action() {
+        return player -> {
+            // Running code
         }; // Return the action when the item is clicked
     }
 }
@@ -42,22 +45,52 @@ public class ExitItem implements GuiItem {
 Now let's create the class itself
 
 ```java
-public class TestGUI extends GUI {
+import kiinse.plugins.darkwaterapi.api.DarkWaterJavaPlugin;
+import kiinse.plugins.darkwaterapi.core.gui.DarkGUI;
+import org.jetbrains.annotations.NotNull;
 
-    public TestGUI(int size, String name) {
-        super(size, name);
-        setItem(new ExitItem(0); //Place our item in the first cell
-        setItem(new ExitItem(size-2); //Place our item in the penultimate cell
-        setItem(new ExitItem(size-1); //Place our item in the last cell
+public class TestGUI extends DarkGUI {
+
+    protected TestGUI(@NotNull DarkWaterJavaPlugin plugin) {
+        super(plugin);
+    }
+
+    @Override
+    protected void inventory(@NotNull DarkWaterJavaPlugin darkWaterJavaPlugin) {
+        setItem(new ExitItem(0)); //Place our item in the first cell
+        setItem(new ExitItem(getSize()-2)); //Place our item in the penultimate cell
+        setItem(new ExitItem(getSize()-1)); //Place our item in the last cell
     }
 }
-
 ```
 
 It remains only to call it during some action (For example, in a command):
 
 ```java
-new TestGUI(27, messages.getStringMessage(player, Message.TESTGUI_NAME)).open(player);
+import kiinse.plugins.darkwaterapi.api.DarkWaterJavaPlugin;
+import org.bukkit.entity.Player;
+import org.jetbrains.annotations.NotNull;
+
+public class TestPlugin extends DarkWaterJavaPlugin {
+
+    @Override
+    public void onStart() throws Exception {
+        // Code at startup
+    }
+
+    @Override
+    public void onStop() throws Exception {
+        // Shutdown code
+    }
+
+    private void openGui(@NotNull Player player) {
+        new TestGUI(this)
+                .setLocale(Locale locale) // If necessary, you can set a specific language. The default is the player's language. It can be obtained inside the TestGUI class using the "getPlayerLocale()" method
+                .setName("Its a test gui") // Set the name of the inventory. By default - there are random characters, but if necessary, you can set ".setName("")"
+                .setRows(3) // Sets the number of lines. You can also use the setSize method instead of setRows
+                .open(player); // We open this inventory to the player
+    }
+}
 ```
 
 All is ready. A GUI of 27 slots will be opened with the name under the key "testgui_name" in the message files, in which the first slot and the last two will contain our item
