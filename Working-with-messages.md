@@ -111,7 +111,7 @@ Using the "Replace" enum which was inherited from the ReplaceKeys interface
 
 ```java
 MessagesUtils messagesUtils = new DarkMessagesUtils(this);
-messagesUtils.sendMessageWithPrefix(player, Message.TEST_MESSAGE, Replace.PLAYER, PlayerUtils.getPlayerName(player));
+messagesUtils.sendMessageWithPrefix(player, Message.TEST_MESSAGE, Replace.PLAYER, DarkPlayerUtils.getPlayerName(player));
 ```
 
 ### Second:
@@ -120,7 +120,7 @@ Using a regular string
 
 ```java
 MessagesUtils messagesUtils = new DarkMessagesUtils(this);
-messagesUtils.sendMessageWithPrefix(player, Message.TEST_MESSAGE, "{PLAYER}", PlayerUtils.getPlayerName(player));
+messagesUtils.sendMessageWithPrefix(player, Message.TEST_MESSAGE, "{PLAYER}", DarkPlayerUtils.getPlayerName(player));
 ```
 
 In both cases, the word "{PLAYER}" will be replaced with the player's name.
