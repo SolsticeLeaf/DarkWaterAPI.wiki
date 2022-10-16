@@ -25,7 +25,7 @@ public class TestCommands implements DarkCommand {
         DarkWaterJavaPlugin plugin = getPlugin(); // Getting plugin
         CommandSender sender = context.getSender(); // Getting command sender
         PlayerLocale senderLocale = context.getSenderLocale(); // Getting command sender locale
-        String[] args = context.getArgs();
+        String[] args = context.getArgs(); // Getting command args
         // Actions for the /test command
     }
 
