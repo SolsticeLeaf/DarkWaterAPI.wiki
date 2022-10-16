@@ -3,6 +3,7 @@
 DarkWaterAPI makes it easier to create commands.
 
 ```java
+import kiinse.plugins.darkwaterapi.api.DarkWaterJavaPlugin;
 import kiinse.plugins.darkwaterapi.api.commands.Command;
 import kiinse.plugins.darkwaterapi.api.commands.CommandContext;
 import kiinse.plugins.darkwaterapi.api.commands.DarkCommand;
@@ -21,8 +22,9 @@ public class TestCommands implements DarkCommand {
     @Override
     @Command(command = "test", permission = "test.command.first")
     public void command(@NotNull CommandContext context) {
-        CommandSender sender = context.getSender();
-        PlayerLocale senderLocale = context.getSenderLocale();
+        DarkWaterJavaPlugin plugin = getPlugin(); // Getting plugin
+        CommandSender sender = context.getSender(); // Getting command sender
+        PlayerLocale senderLocale = context.getSenderLocale(); // Getting command sender locale
         String[] args = context.getArgs();
         // Actions for the /test command
     }
