@@ -7,6 +7,7 @@ import kiinse.plugins.darkwaterapi.api.commands.Command;
 import kiinse.plugins.darkwaterapi.api.commands.CommandContext;
 import kiinse.plugins.darkwaterapi.api.commands.DarkCommand;
 import kiinse.plugins.darkwaterapi.api.commands.SubCommand;
+import kiinse.plugins.darkwaterapi.api.files.locale.PlayerLocale;
 import org.bukkit.command.CommandSender;
 import org.jetbrains.annotations.NotNull;
 
