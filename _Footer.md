@@ -1,1 +1,1 @@
-_DarkWaterAPI version in documentation: 3.0.0_
+_DarkWaterAPI version in documentation: 3.1.0_
