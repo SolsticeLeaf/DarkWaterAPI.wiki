@@ -32,7 +32,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly kiinse.plugins.darkwaterapi:darkwater-core:3.1.0'
+    compileOnly 'kiinse.plugins.darkwaterapi:darkwater-core:3.1.0'
 }
 ```
 
