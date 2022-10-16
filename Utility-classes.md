@@ -1,7 +1,7 @@
-| Class                                                                       | Description                                   |
-|-----------------------------------------------------------------------------|-----------------------------------------------|
-| DarkUtils (Static methods)                                                  | Various utilities                             |
-| DarkPlayerUtils (Static methods)                                            | Utilities for working with the Player class   |
-| DarkVersionUtils (Static methods)                                           | Utilities for working with versions           |
-| ItemStackUtils itemstackUtils = new DarkItemUtils(DarkWaterJavaPlugin)      | Utilities for working with ItemStack          |
-| RSADarkWater rsa = new DarkRSA()                                            | Easy work with RSA                            |
+| Class                                                                           | Description                                   |
+|---------------------------------------------------------------------------------|-----------------------------------------------|
+| [DarkUtils (Static methods)](https://github.com/kiinse/DarkWaterAPI/blob/master/darkwater-core/src/main/java/kiinse/plugins/darkwaterapi/core/utilities/DarkUtils.java)                                                  | Various utilities                             |
+| [DarkPlayerUtils (Static methods)](https://github.com/kiinse/DarkWaterAPI/blob/master/darkwater-core/src/main/java/kiinse/plugins/darkwaterapi/core/utilities/DarkPlayerUtils.java)                                            | Utilities for working with the Player class   |
+| [DarkVersionUtils (Static methods)](https://github.com/kiinse/DarkWaterAPI/blob/master/darkwater-core/src/main/java/kiinse/plugins/darkwaterapi/core/utilities/DarkVersionUtils.java)                                           | Utilities for working with versions           |
+| [ItemStackUtils itemstackUtils = new DarkItemUtils(DarkWaterJavaPlugin)](https://github.com/kiinse/DarkWaterAPI/blob/master/darkwater-core/src/main/java/kiinse/plugins/darkwaterapi/core/utilities/DarkItemUtils.java)      | Utilities for working with ItemStack          |
+| [RSADarkWater rsa = new DarkRSA()](https://github.com/kiinse/DarkWaterAPI/blob/master/darkwater-core/src/main/java/kiinse/plugins/darkwaterapi/core/utilities/cryptography/DarkRSA.java)                                            | Easy work with RSA                            |
