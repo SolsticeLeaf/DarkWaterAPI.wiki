@@ -4,6 +4,7 @@ DarkWaterAPI makes it easier to create commands.
 
 ```java
 import kiinse.plugins.darkwaterapi.api.commands.Command;
+import kiinse.plugins.darkwaterapi.api.commands.CommandContext;
 import kiinse.plugins.darkwaterapi.api.commands.DarkCommand;
 import kiinse.plugins.darkwaterapi.api.commands.SubCommand;
 import org.bukkit.command.CommandSender;
@@ -12,14 +13,21 @@ import org.jetbrains.annotations.NotNull;
 // @Command(command = "test", permission = "test.command.first") - This can also be done if you do not want to do any actions on the command without arguments
 public class TestCommands implements DarkCommand {
 
+    public TestCommands(@NotNull DarkWaterJavaPlugin plugin) {
+        super(plugin);
+    }
+
     @Override
     @Command(command = "test", permission = "test.command.first")
-    public void command(@NotNull CommandSender commandSender, @NotNull String[] strings) {
+    public void command(@NotNull CommandContext context) {
+        CommandSender sender = context.getSender();
+        PlayerLocale senderLocale = context.getSenderLocale();
+        String[] args = context.getArgs();
         // Actions for the /test command
     }
 
     @SubCommand(command = "2", permission = "test.command.second", parameters = 1, disallowNonPlayer = true)
-    public void command2(CommandSender sender, String[] args) {
+    public void command2(@NotNull CommandContext context) {
         // Actions on the /test 2 <argument> command, which is only allowed to users (Cannot be executed from the console). The specified argument will be in args[0]
     }
 }
