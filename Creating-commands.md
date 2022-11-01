@@ -19,7 +19,6 @@ public class TestCommands implements DarkCommand {
         super(plugin);
     }
 
-    @Override
     @Command(command = "test", permission = "test.command.first")
     public void command(@NotNull CommandContext context) {
         DarkWaterJavaPlugin plugin = getPlugin(); // Getting plugin
